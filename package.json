@@ -1,0 +1,18 @@
+{
+  "name": "microservices-app",
+  "version": "1.0.0",
+  "description": "Microservices web application with API Gateway, User Service, Product Service, and React Frontend",
+  "scripts": {
+    "install:all": "npm install && cd api-gateway && npm install && cd ../user-service && npm install && cd ../product-service && npm install && cd ../frontend && npm install",
+    "start:gateway": "cd api-gateway && npm start",
+    "start:users": "cd user-service && npm start",
+    "start:products": "cd product-service && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run start:gateway\" \"npm run start:users\" \"npm run start:products\" \"npm run start:frontend\"",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down -v"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
